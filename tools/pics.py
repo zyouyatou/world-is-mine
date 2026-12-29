@@ -27,5 +27,20 @@ for k,v in t.items():
     for d in v.get('infoUnlockDatas') or []:
         n=no(d.get('storyName'))
         if n and k not in ep.setdefault(n,[]): ep[n].append(k)
+# 국가·도시·조직 이름 -> 로고. 이름표를 못 받으면 지난번 것을 그대로 둠
+import urllib.request
+try: old=json.load(open(sys.argv[5])).get('l',{})
+except Exception: old={}
+L=idx('arts/camplogo/');Q=idx('arts/ui/siracusamap/areapointicon/');lg={}
+try:
+    tm=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/HEAD/kr/gamedata/excel/handbook_team_table.json',timeout=60))
+    for k,v in tm.items():
+        f=L.get('logo_'+k.lower())
+        if f: lg.setdefault(no(v['powerName'].split('-')[-1]),f)
+except Exception as x: print('로고 이름표를 받지 못함',x);lg=dict(old)
+for n,f in (('로도스 아일랜드','logo_rhodes_override'),('로도스','logo_rhodes_override')):
+    if f in L: lg[no(n)]=L[f]
+for n,f in (('벨로네','areaicon_bellone'),('살루초','areaicon_saluzzo'),('로사티','areaicon_rossati')):
+    if f in Q: lg[no(n)]=lg[no(n+' 패밀리')]=Q[f]
 assert len(o)>1500 and len(s)>60,(len(o),len(s))
-json.dump({'p':o,'s':s,'e':ep},open(sys.argv[5],'w'),ensure_ascii=False,separators=(',',':'),sort_keys=True);print(len(o),len(s))
+json.dump({'p':o,'s':s,'e':ep,'l':lg},open(sys.argv[5],'w'),ensure_ascii=False,separators=(',',':'),sort_keys=True);print(len(o),len(s))
