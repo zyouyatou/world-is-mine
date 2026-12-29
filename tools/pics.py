@@ -21,5 +21,11 @@ for k,v in t.items():
     f=(v.get('storyEntryPicId') or '').lower()
     if f in S: s[k]=S[f]
     elif k in M: s[k]=M[k]
+# 에피소드 이름 -> 스토리
+ep={}
+for k,v in t.items():
+    for d in v.get('infoUnlockDatas') or []:
+        n=no(d.get('storyName'))
+        if n and k not in ep.setdefault(n,[]): ep[n].append(k)
 assert len(o)>1500 and len(s)>60,(len(o),len(s))
-json.dump({'p':o,'s':s},open(sys.argv[5],'w'),ensure_ascii=False,separators=(',',':'),sort_keys=True);print(len(o),len(s))
+json.dump({'p':o,'s':s,'e':ep},open(sys.argv[5],'w'),ensure_ascii=False,separators=(',',':'),sort_keys=True);print(len(o),len(s))
