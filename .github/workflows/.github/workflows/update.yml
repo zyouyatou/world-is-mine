@@ -1,0 +1,30 @@
+name: 게임 자료 새로 세기
+on:
+  schedule:
+    - cron: "17 19 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 자료 받기
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/ArknightsAssets/ArknightsGamedata /tmp/g
+          git -C /tmp/g sparse-checkout set --no-cone '/kr/gamedata/story/' '/kr/gamedata/excel/story_review_table.json' '/kr/gamedata/excel/character_table.json' '/kr/gamedata/excel/enemy_handbook_table.json'
+          git clone -q --depth 1 --branch cn --filter=blob:none --no-checkout https://github.com/ArknightsAssets/ArknightsAssets2 /tmp/r
+          git -C /tmp/r -c core.quotepath=off ls-tree -r --name-only HEAD > /tmp/files.txt
+      - name: 세기
+        env:
+          PYTHONHASHSEED: "0"
+        run: |
+          python3 tools/count.py /tmp/g akd.json
+          python3 tools/pics.py /tmp/g/kr/gamedata/excel/character_table.json /tmp/g/kr/gamedata/excel/enemy_handbook_table.json /tmp/g/kr/gamedata/excel/story_review_table.json /tmp/files.txt pics.json
+      - name: 바뀌었으면 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add akd.json pics.json
+          git diff --cached --quiet || (git commit -m "게임 자료 업데이트" && git push)
