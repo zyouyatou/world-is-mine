@@ -42,5 +42,9 @@ for n,f in (('로도스 아일랜드','logo_rhodes_override'),('로도스','logo
     if f in L: lg[no(n)]=L[f]
 for n,f in (('벨로네','areaicon_bellone'),('살루초','areaicon_saluzzo'),('로사티','areaicon_rossati')):
     if f in Q: lg[no(n)]=lg[no(n+' 패밀리')]=Q[f]
+import silver
+try: sp=json.load(open(sys.argv[5])).get('sp')
+except Exception: sp=None
+sp=silver.make(sp)
 assert len(o)>1500 and len(s)>60,(len(o),len(s))
-json.dump({'p':o,'s':s,'e':ep,'l':lg},open(sys.argv[5],'w'),ensure_ascii=False,separators=(',',':'),sort_keys=True);print(len(o),len(s))
+json.dump({'p':o,'s':s,'e':ep,'l':lg,'sp':sp},open(sys.argv[5],'w'),ensure_ascii=False,separators=(',',':'),sort_keys=True);print(len(o),len(s))
