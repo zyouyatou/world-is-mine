@@ -1,1 +1,4 @@
-# world-is-mine
+# World-is-mine
+
+개인용 세계관 노트. 적은 내용은 이 저장소에 들어 있지 않습니다.
+게임 이미지와 이름의 저작권은 Hypergryph에 있습니다.
