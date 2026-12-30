@@ -813,6 +813,9 @@ body.mo #gbk{display:none}
 .scv.fr img{position:relative;box-sizing:border-box;max-height:none;border:4px solid #fbfaf7;border-radius:1px;transform:rotate(-1.2deg);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .scv.fr::before,.scv.fr::after{content:"";position:absolute;z-index:-1;inset:4px 5px 8px 4px;border-radius:1px;background:#f0ede7;box-shadow:0 1px 3px rgba(0,0,0,.4);transform:rotate(1deg) translate(1px,3px)}
 .scv.fr::after{z-index:-2;background:#46423f;transform:rotate(-.4deg) translate(3px,6px)}
+/* 안 보이는 사진 선택 칸이 넓어져 창이 옆으로 밀리던 것 */
+.vh,input.vh{width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;left:0;clip-path:inset(50%)}
+.mw{overflow-x:hidden}
 </style>
 </head>
 <body>
@@ -1871,7 +1874,7 @@ function importJson(txt){var o;try{o=JSON.parse(txt)}catch(e){tell("JSON 형식�
 function showJp(tx){var ta=$("#jp"),d=$("#cfp details.trd");if(ta){ta.value=tx;if(d)d.open=true;ta.focus();ta.select();tell("자동 복사가 안 돼서 아래 칸에 넣었어요. 전체 선택해서 복사해 주세요.")}}
 function pastePanel(){return'<details class="trd"><summary>파일이 안 열리면: 붙여넣어서 가져오기</summary><textarea id="jp" rows="4" placeholder="내보낸 JSON 내용을 여기에 붙여넣으세요"></textarea><div class="row" style="margin-top:8px"><button type="button" data-a="jpimp">붙여넣은 내용 가져오기</button></div></details>'}
 function synErr(e){return e&&e.message?e.message:String(e)}
-var lastSync=0,syncing=false,syncIv=null,SYNCMIN=5,SYN="lore-sync-v1",synMsg="",synInfo="",VER="g10";
+var lastSync=0,syncing=false,syncIv=null,SYNCMIN=5,SYN="lore-sync-v1",synMsg="",synInfo="",VER="g11";
 function synCfg(){try{var o=JSON.parse(localStorage.getItem(SYN));return o&&typeof o.min==="number"?o:{min:5}}catch(e){return{min:5}}}
 function synSet(m){try{localStorage.setItem(SYN,JSON.stringify({min:m}))}catch(e){}SYNCMIN=m;sched()}
 function tm(t){var d=new Date(t);return(d.getHours()<10?"0":"")+d.getHours()+":"+(d.getMinutes()<10?"0":"")+d.getMinutes()}
